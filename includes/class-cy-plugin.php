@@ -24,6 +24,7 @@ final class CY_Plugin {
         require_once CY_PATH . 'includes/class-cy-cpt.php';
         require_once CY_PATH . 'includes/class-cy-taxonomy.php';
         require_once CY_PATH . 'includes/class-cy-metabox.php';
+        require_once CY_PATH . 'includes/class-cy-shortcodes.php';
 
         // در init_hooks()
         CY_Metabox::instance();
@@ -33,6 +34,7 @@ final class CY_Plugin {
     private function init_hooks() {
         CY_CPT::instance();
         CY_Taxonomy::instance();
+        CY_Shortcodes::instance();
 
         add_action( 'init', array( $this, 'load_textdomain' ) );
         register_activation_hook( CY_FILE, array( $this, 'activate' ) );
